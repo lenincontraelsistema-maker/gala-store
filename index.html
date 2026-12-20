@@ -31,16 +31,21 @@ body{background-color:var(--app-bg);color:var(--app-text);font-family:'Plus Jaka
 .animate-modal{animation:fadeInScale .22s ease-out forwards}
 :focus-visible{outline:2px solid var(--app-accent);outline-offset:2px}
 body.has-bg-image{background-attachment:fixed;background-size:cover;background-position:center}
+.ig-card{position:relative;display:block;aspect-ratio:1/1;border-radius:var(--app-radius);overflow:hidden}
+.ig-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ig-card:hover img{transform:scale(1.05)}
+.ig-card::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .2s;display:flex;align-items:center;justify-content:center}
+.ig-card:hover::after{background:rgba(0,0,0,.45)}
+.ig-card .ig-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s;z-index:2;color:white;width:2.5rem;height:2.5rem}
+.ig-card:hover .ig-icon{opacity:1}
 </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased overflow-x-hidden">
 
-<!-- 1. PROMO BAR -->
 <div id="promoBar" class="bg-charcoal text-ivory text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
   <span id="promoBarText">Envíos rápidos en Colonia del Sacramento, Carmelo y todo el departamento · Pagá por transferencia</span>
 </div>
 
-<!-- 2. HEADER -->
 <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color:var(--app-bg);border-color:var(--app-border)">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
     <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -77,7 +82,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </header>
 
-<!-- 3. HERO -->
 <section id="top" class="border-b" style="border-color:var(--app-border)">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14 lg:py-16">
     <div class="max-w-3xl mx-auto text-center">
@@ -97,7 +101,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </section>
 
-<!-- 4. OFERTAS -->
 <section id="ofertas" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
   <div id="offerBannerCard" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-charcoal via-[#231F20] to-terracottaDark text-ivory p-6 sm:p-8 lg:p-10 shadow-md">
     <div class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-terracotta/25 blur-3xl"></div>
@@ -121,7 +124,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </section>
 
-<!-- 5. CATÁLOGO -->
 <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
   <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
     <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist"></div>
@@ -138,14 +140,13 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </main>
 
-<!-- 6. GALERÍA INSTAGRAM -->
 <section id="instagramGaleria" class="border-t" style="border-color:var(--app-border);background-color:var(--app-surface)">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
       <div>
         <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-terracotta mb-1">Nuestro Instagram</span>
         <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">@ga.lastore24</h2>
-        <p class="text-xs sm:text-sm text-zinc-500 mt-1">Seguinos para ver nuevos ingresos, ofertas flash y combinaciones.</p>
+        <p class="text-xs sm:text-sm text-zinc-500 mt-1">Tocá cualquier foto para verla en Instagram.</p>
       </div>
       <a href="https://www.instagram.com/ga.lastore24" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-orange-500 text-white text-sm font-semibold hover:opacity-90 shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg>
@@ -156,7 +157,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </section>
 
-<!-- 7. REDES -->
 <section id="redes" class="border-t py-10 sm:py-14" style="border-color:var(--app-border);background-color:var(--app-surface)">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
     <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-terracotta mb-2">Comunidad GA.LA</span>
@@ -166,7 +166,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer class="border-t" style="border-color:var(--app-border)">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500">
     <div class="text-center sm:text-left">
@@ -181,7 +180,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </footer>
 
-<!-- BARRA INFERIOR APP -->
 <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 backdrop-blur-md border-t safe-bottom-bar shadow-[0_-4px_20px_rgba(0,0,0,0.04)]" style="background-color:var(--app-surface);border-color:var(--app-border)">
   <div class="grid grid-cols-5 h-16 items-center text-[10px] font-semibold text-zinc-500">
     <a href="#top" class="flex flex-col items-center justify-center gap-1 h-full"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2 7-7 7 7M5 10v10h3m10-11l2 2-2-2v10h-3m-6 0h6"/></svg><span>Inicio</span></a>
@@ -198,7 +196,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </nav>
 
-<!-- MENÚ MÓVIL -->
 <div id="mobileMenuOverlay" class="fixed inset-0 z-40 bg-charcoal/45 hidden opacity-0 transition-opacity duration-200"></div>
 <aside id="mobileMenuDrawer" class="fixed top-0 left-0 z-50 h-full w-72 max-w-[82vw] bg-surface shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col justify-between p-5">
   <div class="space-y-6">
@@ -217,7 +214,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   <button id="mobileMenuAdminBtn" type="button" class="w-full py-3 px-4 rounded-full bg-charcoal text-ivory text-sm font-semibold hover:bg-terracotta">Configuración de la tienda</button>
 </aside>
 
-<!-- CARRITO LATERAL -->
 <div id="cartOverlay" class="fixed inset-0 z-40 bg-charcoal/45 hidden opacity-0 transition-opacity duration-200"></div>
 <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-surface shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
   <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:var(--app-border)">
@@ -233,7 +229,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </aside>
 
-<!-- CHECKOUT -->
 <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-charcoal/55 overflow-y-auto">
   <div class="bg-surface w-full max-w-2xl rounded-3xl border shadow-2xl overflow-hidden my-auto animate-modal" style="border-color:var(--app-border)">
     <div class="px-5 sm:px-6 py-4 border-b flex items-center justify-between" style="border-color:var(--app-border);background-color:var(--app-bg)">
@@ -284,7 +279,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </div>
 
-<!-- PANEL CONFIG -->
 <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-charcoal/60 overflow-y-auto">
   <div class="bg-surface w-full max-w-4xl rounded-3xl border shadow-2xl overflow-hidden my-auto animate-modal" style="border-color:var(--app-border)">
     <div class="px-5 sm:px-6 py-4 border-b flex items-center justify-between bg-charcoal text-ivory">
@@ -293,7 +287,7 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
     </div>
 
     <div id="adminLoginView" class="p-6 sm:p-10 max-w-md mx-auto text-center space-y-5">
-      <div><h3 class="font-serif text-2xl font-semibold text-charcoal">¡Hola! Ingresá tu código</h3><p class="text-xs sm:text-sm text-zinc-500 mt-1">Con tu PIN podés editar prendas, crear ofertas con IA, cambiar apariencia, ver ventas y clientes.</p></div>
+      <div><h3 class="font-serif text-2xl font-semibold text-charcoal">¡Hola! Ingresá tu código</h3><p class="text-xs sm:text-sm text-zinc-500 mt-1">Con tu PIN podés editar prendas, crear ofertas con IA, cambiar apariencia, fotos IG, ver ventas y clientes.</p></div>
       <form id="adminLoginForm" class="space-y-3">
         <input id="adminPinInput" type="password" inputmode="numeric" placeholder="Tu PIN" class="w-full text-center tracking-[0.4em] text-xl font-bold px-4 py-3.5 rounded-2xl border focus:outline-none focus:border-terracotta" style="border-color:var(--app-border);background-color:var(--app-bg)" />
         <p id="adminLoginError" class="hidden text-xs font-semibold text-red-600">Código incorrecto.</p>
@@ -315,28 +309,26 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
         <button data-tab="guide" class="admin-tab-btn shrink-0 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-zinc-500 whitespace-nowrap">📖 Guía</button>
       </div>
 
-      <!-- TAB TIENDA -->
       <div id="adminTabStore" class="admin-tab-panel p-5 sm:p-6 overflow-y-auto space-y-4">
         <form id="adminStoreForm" class="space-y-4">
-          <div class="rounded-2xl p-3.5 text-xs text-zinc-600 border" style="background-color:var(--app-bg);border-color:var(--app-border)">Editá el nombre de tu tienda, WhatsApp y redes sociales.</div>
+          <div class="rounded-2xl p-3.5 text-xs text-zinc-600 border" style="background-color:var(--app-bg);border-color:var(--app-border)">Editá el nombre de tu tienda, WhatsApp y todas tus redes sociales. Acá configurás también Instagram, TikTok y Facebook.</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div><label class="block text-xs font-semibold text-charcoal mb-1">Nombre de la tienda</label><input id="cfgStoreName" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /></div>
             <div><label class="block text-xs font-semibold text-charcoal mb-1">WhatsApp de pedidos (ej: 59899123456)</label><input id="cfgWhatsapp" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm font-mono focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /></div>
           </div>
           <div><label class="block text-xs font-semibold text-charcoal mb-1">Texto de la barra negra superior</label><input id="cfgPromoText" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /></div>
           <hr style="border-color:var(--app-border)" />
-          <h4 class="text-xs font-bold uppercase tracking-wider text-terracotta">Redes Sociales</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-terracotta">🔗 Redes Sociales de la Empresa</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div><label class="block text-xs font-semibold text-charcoal mb-1">Usuario de Instagram (sin @)</label><input id="cfgInstagram" type="text" placeholder="ga.lastore24" class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /></div>
-            <div><label class="block text-xs font-semibold text-charcoal mb-1">Usuario o link de TikTok (opcional)</label><input id="cfgTiktok" type="text" placeholder="@ga.lastore24" class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /></div>
-            <div><label class="block text-xs font-semibold text-charcoal mb-1">Link de Facebook (opcional)</label><input id="cfgFacebook" type="url" placeholder="https://facebook.com/..." class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /></div>
-            <div><label class="block text-xs font-semibold text-charcoal mb-1">Cambiar tu PIN (mín. 4 números)</label><input id="cfgNewPin" type="password" inputmode="numeric" placeholder="Dejar vacío para no cambiar" class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /></div>
+            <div><label class="block text-xs font-semibold text-charcoal mb-1">📷 Instagram (sin @)</label><input id="cfgInstagram" type="text" placeholder="ga.lastore24" class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /><p class="text-[10px] text-zinc-500 mt-1">Tu perfil: https://instagram.com/tu-usuario</p></div>
+            <div><label class="block text-xs font-semibold text-charcoal mb-1">🎵 TikTok (usuario o link, opcional)</label><input id="cfgTiktok" type="text" placeholder="@ga.lastore24 o https://tiktok.com/..." class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /></div>
+            <div><label class="block text-xs font-semibold text-charcoal mb-1">📘 Facebook (link completo, opcional)</label><input id="cfgFacebook" type="url" placeholder="https://facebook.com/tu-pagina" class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /></div>
+            <div><label class="block text-xs font-semibold text-charcoal mb-1">🔐 Cambiar tu PIN (mín. 4 números)</label><input id="cfgNewPin" type="password" inputmode="numeric" placeholder="Dejar vacío para no cambiar" class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" /></div>
           </div>
           <div class="pt-2 flex justify-end"><button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-full bg-charcoal text-ivory text-sm font-semibold hover:bg-terracotta">Guardar Tienda y Redes</button></div>
         </form>
       </div>
 
-      <!-- TAB BANCO -->
       <div id="adminTabBank" class="admin-tab-panel hidden p-5 sm:p-6 overflow-y-auto space-y-4">
         <form id="adminBankForm" class="space-y-4">
           <div class="rounded-2xl p-3.5 text-xs text-zinc-700 border" style="background-color:rgba(27,122,78,0.06);border-color:rgba(27,122,78,0.2)">Estos datos aparecen cuando la clienta toca <strong>Finalizar Compra</strong>.</div>
@@ -351,7 +343,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
         </form>
       </div>
 
-      <!-- TAB OFERTAS -->
       <div id="adminTabOffers" class="admin-tab-panel hidden p-5 sm:p-6 overflow-y-auto space-y-5">
         <div class="rounded-2xl border p-4 sm:p-5 space-y-3" style="background:linear-gradient(135deg,rgba(184,92,79,0.1),var(--app-bg));border-color:rgba(184,92,79,0.25)">
           <h4 class="text-sm font-bold text-charcoal">✨ Generador de Ofertas con IA</h4>
@@ -393,7 +384,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
         </div>
       </div>
 
-      <!-- TAB PRENDAS -->
       <div id="adminTabProducts" class="admin-tab-panel hidden p-5 sm:p-6 overflow-y-auto space-y-6">
         <form id="addProductForm" class="rounded-2xl p-4 sm:p-5 border space-y-4" style="background-color:var(--app-bg);border-color:var(--app-border)">
           <h4 class="text-sm font-bold text-charcoal">Subir nueva prenda</h4>
@@ -413,7 +403,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
         </div>
       </div>
 
-      <!-- TAB APARIENCIA -->
       <div id="adminTabAppearance" class="admin-tab-panel hidden p-5 sm:p-6 overflow-y-auto space-y-5">
         <div class="rounded-2xl border p-4 sm:p-5" style="background:linear-gradient(135deg,rgba(184,92,79,0.1),var(--app-bg));border-color:rgba(184,92,79,0.25)">
           <h4 class="text-sm font-bold text-charcoal">🎨 Personalizá tu tienda sin programar</h4>
@@ -437,22 +426,52 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
         <div class="rounded-2xl border p-4" style="background-color:var(--app-bg);border-color:var(--app-border)"><p class="text-[10px] uppercase tracking-wider font-bold mb-2" style="color:var(--app-accent)">Vista previa</p><div class="p-4" style="background-color:var(--app-surface);border:1px solid var(--app-border);border-radius:var(--app-radius)"><p class="font-serif text-lg font-semibold" style="color:var(--app-text)">Vestido Midi Lino</p><p class="text-sm mt-1" style="color:var(--app-accent)">$ 2.190 UYU</p></div></div>
       </div>
 
-      <!-- TAB FOTOS IG -->
+      <!-- TAB FOTOS IG (MEJORADO) -->
       <div id="adminTabInstagram" class="admin-tab-panel hidden p-5 sm:p-6 overflow-y-auto space-y-5">
         <div class="rounded-2xl border p-4 sm:p-5" style="background:linear-gradient(135deg,rgba(184,92,79,0.1),var(--app-bg));border-color:rgba(184,92,79,0.25)">
           <h4 class="text-sm font-bold text-charcoal">📸 Fotos de tu Instagram @ga.lastore24</h4>
-          <p class="text-xs text-zinc-600 mt-1">Pegá acá los enlaces de las fotos de tu perfil. Se muestran en la galería pública.</p>
-          <div class="mt-3 bg-surface border rounded-xl p-3 text-xs text-zinc-600" style="border-color:var(--app-border)"><strong>Cómo obtener el link:</strong> abrí la publicación en Instagram → tocá los 3 puntos → "Copiar enlace" → pegalo abajo.</div>
+          <p class="text-xs text-zinc-600 mt-1">Cada foto puede tener su <strong>link al posteo real</strong>. Cuando alguien toque la foto en la tienda, va directo a esa publicación.</p>
+          <div class="mt-3 bg-surface border rounded-xl p-3 text-xs text-zinc-600 space-y-1" style="border-color:var(--app-border)">
+            <p><strong>Cómo obtener los datos:</strong></p>
+            <p>1) Abrí la publicación en Instagram → tocá los 3 puntos → <strong>Copiar enlace</strong> (ej: https://www.instagram.com/p/ABC123/). Ese es el <em>link del posteo</em>.</p>
+            <p>2) Para la imagen: mantené presionada la foto → <strong>Copiar enlace de la imagen</strong> o usá la URL de la foto. También podés usar la URL de una prenda si la foto es la misma.</p>
+          </div>
         </div>
-        <div class="flex gap-2">
-          <input id="newIgPhotoUrl" type="url" placeholder="https://..." class="flex-1 px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" />
-          <button type="button" id="addIgPhotoBtn" class="px-5 py-2.5 rounded-xl bg-charcoal text-ivory text-xs sm:text-sm font-semibold hover:bg-terracotta shrink-0">Agregar</button>
+
+        <div class="rounded-2xl border p-4 space-y-3" style="background-color:var(--app-bg);border-color:var(--app-border)">
+          <h5 class="text-xs font-bold text-charcoal uppercase tracking-wider">Agregar nueva foto</h5>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">🔗 Link de la publicación (a dónde va al hacer clic) *</label>
+            <input id="newIgPhotoLink" type="url" placeholder="https://www.instagram.com/p/ABC123/" class="w-full px-3.5 py-2.5 rounded-xl border bg-surface text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" />
+            <p class="text-[10px] text-zinc-500 mt-1">Si lo dejás vacío, la foto lleva a tu perfil.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">🖼️ URL de la imagen (para mostrar) *</label>
+            <div class="flex gap-2">
+              <input id="newIgPhotoUrl" type="url" placeholder="https://..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border bg-surface text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" />
+              <label class="px-3.5 py-2.5 rounded-xl bg-charcoal text-ivory text-xs font-semibold hover:bg-terracotta cursor-pointer shrink-0 flex items-center">Subir<input id="newIgPhotoFile" type="file" accept="image/*" class="hidden" /></label>
+            </div>
+            <p id="newIgPhotoFileName" class="text-[11px] text-emeraldTrust mt-1 hidden"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">📝 Descripción corta (opcional)</label>
+            <input id="newIgPhotoCaption" type="text" placeholder="Ej. Vestido Lino - Nueva temporada" class="w-full px-3.5 py-2.5 rounded-xl border bg-surface text-sm focus:outline-none focus:border-terracotta" style="border-color:var(--app-border)" />
+          </div>
+          <div class="flex justify-end">
+            <button type="button" id="addIgPhotoBtn" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-charcoal text-ivory text-xs sm:text-sm font-semibold hover:bg-terracotta">+ Agregar a la galería</button>
+          </div>
         </div>
-        <div id="igPhotosList" class="space-y-2"></div>
-        <div class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><a href="https://www.instagram.com/ga.lastore24" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-terracotta hover:underline">📷 Abrir mi Instagram @ga.lastore24</a></div>
+
+        <div class="space-y-2">
+          <h5 class="text-xs font-bold text-charcoal uppercase tracking-wider">Fotos en la galería (<span id="igPhotoCount">0</span>)</h5>
+          <div id="igPhotosList" class="space-y-2"></div>
+        </div>
+
+        <div class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)">
+          <a href="https://www.instagram.com/ga.lastore24" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-terracotta hover:underline">📷 Abrir mi Instagram @ga.lastore24</a>
+        </div>
       </div>
 
-      <!-- TAB VENTAS -->
       <div id="adminTabSales" class="admin-tab-panel hidden p-5 sm:p-6 overflow-y-auto space-y-5">
         <div class="rounded-2xl border p-4 sm:p-5" style="background:linear-gradient(135deg,rgba(27,122,78,0.1),var(--app-bg));border-color:rgba(27,122,78,0.25)">
           <h4 class="text-sm font-bold text-charcoal">💰 Cálculo de ventas y ganancias</h4>
@@ -477,7 +496,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
         </div>
       </div>
 
-      <!-- TAB CLIENTES -->
       <div id="adminTabClients" class="admin-tab-panel hidden p-5 sm:p-6 overflow-y-auto space-y-5">
         <div class="rounded-2xl border p-4 sm:p-5" style="background:linear-gradient(135deg,rgba(184,92,79,0.1),var(--app-bg));border-color:rgba(184,92,79,0.25)">
           <h4 class="text-sm font-bold text-charcoal">👥 Registro de clientas</h4>
@@ -490,7 +508,6 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
         <div class="space-y-2.5"><h4 class="text-sm font-bold text-charcoal">Listado de clientas</h4><div id="clientsList" class="space-y-2.5"></div></div>
       </div>
 
-      <!-- TAB GUÍA -->
       <div id="adminTabGuide" class="admin-tab-panel hidden p-5 sm:p-6 overflow-y-auto space-y-5">
         <div class="rounded-2xl border p-4 sm:p-5" style="background:linear-gradient(135deg,rgba(184,92,79,0.1),var(--app-bg));border-color:rgba(184,92,79,0.25)">
           <h4 class="text-sm font-bold text-charcoal">📖 Guía completa</h4>
@@ -499,13 +516,13 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
         <div class="space-y-3 text-xs sm:text-sm text-zinc-700">
           <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">1. ¿Cómo cambio el nombre y WhatsApp?</summary><p class="mt-2">Pestaña <strong>Tienda y Redes</strong>, cambiá nombre y WhatsApp. Tocá "Guardar".</p></details>
           <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">2. ¿Cómo cargo una prenda nueva?</summary><p class="mt-2">Pestaña <strong>Prendas</strong> → nombre, categoría, precio, talles y foto → "+ Agregar al catálogo".</p></details>
-          <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">3. ¿Cómo pongo una prenda en oferta?</summary><p class="mt-2">En "Prendas" llená el campo <strong>Oferta</strong> con el precio rebajado. El descuento se calcula automático.</p></details>
+          <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">3. ¿Cómo pongo una prenda en oferta?</summary><p class="mt-2">En "Prendas" llená el campo <strong>Oferta</strong> con el precio rebajado.</p></details>
           <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">4. ¿Cómo creo una promoción con IA?</summary><p class="mt-2">Pestaña <strong>✨ Ofertas (IA)</strong> → elegí ocasión → "Generar oferta con IA" → "Publicar oferta".</p></details>
           <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">5. ¿Cómo cambio los colores?</summary><p class="mt-2">Pestaña <strong>🎨 Apariencia</strong> → elegí combinación lista o cambiá colores.</p></details>
-          <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">6. ¿Cómo agrego fotos de Instagram?</summary><p class="mt-2">Pestaña <strong>📸 Fotos IG</strong>. Copiá el link de cada publicación → pegalo → "Agregar".</p></details>
+          <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">6. ¿Cómo agrego fotos de Instagram con su link?</summary><p class="mt-2">Pestaña <strong>📸 Fotos IG</strong>. Pegá el link de la publicación (ej: https://www.instagram.com/p/ABC123/) y la URL de la imagen. Tocá "+ Agregar". Cuando alguien toque la foto en la tienda, va directo al posteo.</p></details>
           <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">7. ¿Cómo veo cuánto vendí?</summary><p class="mt-2">Pestaña <strong>💰 Ventas</strong> → total facturado, pedidos, ticket promedio y ahorro.</p></details>
           <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">8. ¿Cómo veo quiénes me compraron?</summary><p class="mt-2">Pestaña <strong>👥 Clientes</strong> → nombre, teléfono, localidad, pedidos y total gastado.</p></details>
-          <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">9. ¿Dónde cambio los datos bancarios?</summary><p class="mt-2">Pestaña <strong>Banco y Pagos</strong>.</p></details>
+          <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">9. ¿Cómo configuro mis redes sociales?</summary><p class="mt-2">Pestaña <strong>Tienda y Redes</strong>. Ahí cargás Instagram, TikTok, Facebook y WhatsApp. Todas aparecen como botones en la sección "Redes" de la tienda.</p></details>
           <details class="rounded-2xl p-4 border" style="background-color:var(--app-bg);border-color:var(--app-border)"><summary class="font-bold text-charcoal cursor-pointer">10. ¿Funciona en Android, iPhone y PC?</summary><p class="mt-2">Sí. En Android/iPhone podés "Agregar a pantalla de inicio" desde el navegador.</p></details>
         </div>
       </div>
@@ -513,19 +530,17 @@ body.has-bg-image{background-attachment:fixed;background-size:cover;background-p
   </div>
 </div>
 
-<!-- TOAST -->
 <div id="toastNotification" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-charcoal text-ivory text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-3 flex items-center gap-2 whitespace-nowrap max-w-[92vw] truncate">
   <span class="w-2 h-2 rounded-full bg-emeraldTrust shrink-0"></span>
   <span id="toastText" class="truncate">Listo</span>
 </div>
 
 <script>
-/* ========== 1. STORAGE Y DATOS ========== */
+/* ========== 1. STORAGE ========== */
 const STORAGE_KEYS = {
-  SETTINGS:'galastore_settings_v5', OFFER:'galastore_offer_v5', PRODUCTS:'galastore_products_v5',
-  CART:'galastore_cart_v5', APPEARANCE:'galastore_appearance_v5', SALES:'galastore_sales_v5', CLIENTS:'galastore_clients_v5',
+  SETTINGS:'galastore_settings_v6', OFFER:'galastore_offer_v6', PRODUCTS:'galastore_products_v6',
+  CART:'galastore_cart_v6', APPEARANCE:'galastore_appearance_v6', SALES:'galastore_sales_v6', CLIENTS:'galastore_clients_v6',
 };
-
 const DEFAULT_SETTINGS = {
   storeName:'GA.LA Store', promoText:'Envíos rápidos en Colonia del Sacramento, Carmelo y todo el departamento · Pagá por transferencia',
   whatsapp:'59899123456', instagram:'ga.lastore24', tiktok:'', facebook:'',
@@ -584,6 +599,7 @@ let selectedSizesMap = {};
 let isAdminAuthenticated = false;
 let salesFilter = 'all';
 let uploadedBase64Bg = '';
+let uploadedIgImage = '';
 
 /* ========== 3. UTILIDADES ========== */
 function loadFromStorage(key, fallback){
@@ -623,6 +639,12 @@ function shadeColor(hex,pct){
   const n=parseInt(hex.replace('#',''),16);
   const r=Math.max(0,Math.min(255,(n>>16)+pct)), g=Math.max(0,Math.min(255,((n>>8)&0x00FF)+pct)), b=Math.max(0,Math.min(255,(n&0x0000FF)+pct));
   return '#'+((r<<16)|(g<<8)|b).toString(16).padStart(6,'0').toUpperCase();
+}
+
+/* === NORMALIZAR FOTO INSTAGRAM (compatibilidad viejo string / nuevo objeto) === */
+function normalizeIgPhoto(p){
+  if(typeof p === 'string') return { image:p, link:'https://www.instagram.com/'+String(settings.instagram||'ga.lastore24').replace(/^@/,''), caption:'' };
+  return { image:p.image||'', link:p.link||'https://www.instagram.com/'+String(settings.instagram||'ga.lastore24').replace(/^@/,''), caption:p.caption||'' };
 }
 
 /* ========== 4. APARIENCIA ========== */
@@ -673,21 +695,34 @@ function applyStoreSettings(){
 function renderSocialLinks(ig, igUrl){
   const c=document.getElementById('socialLinksContainer'); const wa=String(settings.whatsapp||'').replace(/\D/g,'');
   const links=[];
-  if(ig) links.push(`<a href="${igUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border text-sm font-semibold text-charcoal hover:border-terracotta hover:text-terracotta" style="background-color:var(--app-bg);border-color:var(--app-border)">📷 Instagram @${ig}</a>`);
-  if(wa) links.push(`<a href="https://wa.me/${wa}?text=${encodeURIComponent('Hola '+settings.storeName+'! Tengo una consulta.')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-emeraldTrust text-white text-sm font-semibold hover:bg-emeraldTrustDark">💬 WhatsApp Directo</a>`);
+  if(ig) links.push(`<a href="${igUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border text-sm font-semibold text-charcoal hover:border-terracotta hover:text-terracotta" style="background-color:var(--app-bg);border-color:var(--app-border)"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg> Instagram @${ig}</a>`);
+  if(wa) links.push(`<a href="https://wa.me/${wa}?text=${encodeURIComponent('Hola '+settings.storeName+'! Tengo una consulta.')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-emeraldTrust text-white text-sm font-semibold hover:bg-emeraldTrustDark"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.502 2 2 6.486 2 12c0 1.766.462 3.49 1.339 5.012L2 22l5.134-1.344A9.956 9.956 0 0012.031 22C17.56 22 22 17.514 22 12S17.56 2 12.031 2z"/></svg> WhatsApp Directo</a>`);
   if(settings.tiktok && settings.tiktok.trim()){
     const tk=settings.tiktok.trim(); const tkUrl=tk.startsWith('http')?tk:`https://www.tiktok.com/@${tk.replace(/^@/,'')}`;
-    links.push(`<a href="${tkUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border text-sm font-semibold text-charcoal" style="background-color:var(--app-bg);border-color:var(--app-border)">TikTok</a>`);
+    links.push(`<a href="${tkUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border text-sm font-semibold text-charcoal hover:border-charcoal" style="background-color:var(--app-bg);border-color:var(--app-border)">🎵 TikTok</a>`);
   }
-  if(settings.facebook && settings.facebook.trim()) links.push(`<a href="${settings.facebook.trim()}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border text-sm font-semibold text-charcoal" style="background-color:var(--app-bg);border-color:var(--app-border)">Facebook</a>`);
+  if(settings.facebook && settings.facebook.trim()) links.push(`<a href="${settings.facebook.trim()}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border text-sm font-semibold text-charcoal hover:border-charcoal" style="background-color:var(--app-bg);border-color:var(--app-border)">📘 Facebook</a>`);
   c.innerHTML=links.join('');
 }
+
+/* === GALERÍA INSTAGRAM (cada foto va a su POSTEO) === */
 function renderInstagramGallery(){
   const g=document.getElementById('instagramGrid'); if(!g) return;
-  const photos=(appearance.instagramPhotos && appearance.instagramPhotos.length)?appearance.instagramPhotos:products.slice(0,8).map(p=>p.image).filter(Boolean);
+  const profileUrl='https://www.instagram.com/'+String(settings.instagram||'ga.lastore24').replace(/^@/,'').trim();
+  let photos = (appearance.instagramPhotos && appearance.instagramPhotos.length) ? appearance.instagramPhotos : products.slice(0,8).map(p=>({image:p.image, link:profileUrl, caption:p.name}));
   if(!photos.length){ g.innerHTML=`<p class="col-span-full text-sm text-zinc-500 text-center py-6">Cargá fotos desde Configuración → Fotos IG.</p>`; return; }
-  g.innerHTML=photos.map(url=>`<a href="https://www.instagram.com/ga.lastore24" target="_blank" rel="noopener noreferrer" class="relative aspect-square rounded-2xl overflow-hidden group border" style="background-color:var(--app-bg);border-color:var(--app-border)"><img src="${url}" alt="Instagram" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImageUrl('GA.LA')}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/></a>`).join('');
+  g.innerHTML=photos.map(raw=>{
+    const p=normalizeIgPhoto(raw);
+    const img=p.image||fallbackImageUrl(p.caption||'GA.LA');
+    const link=p.link||profileUrl;
+    const alt=p.caption||'Instagram GA.LA Store';
+    return `<a href="${link}" target="_blank" rel="noopener noreferrer" class="ig-card border" style="border-color:var(--app-border);background-color:var(--app-bg)" aria-label="${alt}">
+      <img src="${img}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImageUrl('GA.LA')}'"/>
+      <svg class="ig-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg>
+    </a>`;
+  }).join('');
 }
+
 function renderOfferBanner(){
   const s=document.getElementById('ofertas');
   if(!offer.enabled){ s.classList.add('hidden'); return; }
@@ -932,12 +967,37 @@ function renderAdminProductsList(){
   l.querySelectorAll('.admin-sale-input').forEach(inp=>inp.addEventListener('change',()=>{ const v=Number(inp.value); const p=products.find(x=>x.id===inp.dataset.saleId); if(p){ p.salePrice=v>0&&v<p.price?v:null; saveToStorage(STORAGE_KEYS.PRODUCTS,products); renderProducts(); renderAdminProductsList(); showToast(p.salePrice?'Oferta aplicada':'Oferta quitada'); } }));
   l.querySelectorAll('.admin-del-btn').forEach(b=>b.addEventListener('click',()=>{ products=products.filter(x=>x.id!==b.dataset.delId); saveToStorage(STORAGE_KEYS.PRODUCTS,products); renderProducts(); renderAdminProductsList(); showToast('Prenda eliminada'); }));
 }
+
+/* === ADMIN FOTOS IG (con link a posteo + imagen + caption) === */
 function renderIgPhotosAdmin(){
   const l=document.getElementById('igPhotosList'); if(!l) return;
   const photos=appearance.instagramPhotos||[];
-  if(!photos.length){ l.innerHTML=`<p class="text-xs text-zinc-500 text-center py-3 rounded-2xl border" style="background-color:var(--app-bg);border-color:var(--app-border)">Aún no cargaste fotos.</p>`; return; }
-  l.innerHTML=photos.map((url,i)=>`<div class="flex items-center gap-2 bg-surface rounded-xl p-2 border" style="border-color:var(--app-border)"><img src="${url}" class="w-12 h-12 rounded-lg object-cover" onerror="this.src='${fallbackImageUrl('IG')}'"/><span class="flex-1 text-[11px] text-zinc-500 truncate">${url}</span><button type="button" data-ig-del="${i}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-[11px] font-semibold hover:bg-red-100">Quitar</button></div>`).join('');
-  l.querySelectorAll('[data-ig-del]').forEach(b=>b.addEventListener('click',()=>{ appearance.instagramPhotos.splice(Number(b.dataset.igDel),1); saveToStorage(STORAGE_KEYS.APPEARANCE,appearance); renderIgPhotosAdmin(); renderInstagramGallery(); showToast('Foto quitada'); }));
+  const countEl=document.getElementById('igPhotoCount');
+  if(countEl) countEl.textContent=photos.length;
+  if(!photos.length){
+    l.innerHTML=`<p class="text-xs text-zinc-500 text-center py-3 rounded-2xl border" style="background-color:var(--app-bg);border-color:var(--app-border)">Aún no cargaste fotos. Se muestran las de tus prendas como vista previa.</p>`;
+    return;
+  }
+  l.innerHTML=photos.map((raw,i)=>{
+    const p=normalizeIgPhoto(raw);
+    return `<div class="rounded-2xl border p-3 bg-surface space-y-2" style="border-color:var(--app-border)">
+      <div class="flex items-center gap-3">
+        <img src="${p.image||fallbackImageUrl('IG')}" class="w-14 h-14 rounded-lg object-cover shrink-0" onerror="this.onerror=null;this.src='${fallbackImageUrl('IG')}'"/>
+        <div class="flex-1 min-w-0">
+          <p class="text-xs font-semibold text-charcoal truncate">${p.caption||'(sin descripción)'}</p>
+          <p class="text-[10px] text-zinc-500 truncate">🔗 ${p.link}</p>
+          <p class="text-[10px] text-zinc-400 truncate">🖼️ ${p.image.slice(0,50)}${p.image.length>50?'...':''}</p>
+        </div>
+        <button type="button" data-ig-del="${i}" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 text-[11px] font-semibold hover:bg-red-100 shrink-0">Quitar</button>
+      </div>
+    </div>`;
+  }).join('');
+  l.querySelectorAll('[data-ig-del]').forEach(b=>b.addEventListener('click',()=>{
+    appearance.instagramPhotos.splice(Number(b.dataset.igDel),1);
+    saveToStorage(STORAGE_KEYS.APPEARANCE,appearance);
+    renderIgPhotosAdmin(); renderInstagramGallery();
+    showToast('Foto quitada');
+  }));
 }
 
 /* ========== 10. IA ========== */
@@ -994,7 +1054,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     settings.facebook=document.getElementById('cfgFacebook').value.trim();
     const np=document.getElementById('cfgNewPin').value.trim();
     if(np && /^\d{4,}$/.test(np)) settings.adminPin=np;
-    saveToStorage(STORAGE_KEYS.SETTINGS,settings); applyStoreSettings(); showToast('Tienda y redes guardadas');
+    saveToStorage(STORAGE_KEYS.SETTINGS,settings); applyStoreSettings(); renderInstagramGallery(); showToast('Tienda y redes guardadas');
   });
 
   document.getElementById('adminBankForm')?.addEventListener('submit',(e)=>{
@@ -1083,14 +1143,33 @@ document.addEventListener('DOMContentLoaded',()=>{
     catch(err){ showToast('No se pudo procesar'); }
   });
 
+  /* === Subir imagen de Instagram === */
+  document.getElementById('newIgPhotoFile')?.addEventListener('change',async(e)=>{
+    const f=e.target.files[0]; if(!f) return;
+    try{
+      uploadedIgImage=await compressImageFile(f,900,0.75);
+      document.getElementById('newIgPhotoUrl').value=uploadedIgImage;
+      const fn=document.getElementById('newIgPhotoFileName');
+      fn.textContent='✓ Imagen lista'; fn.classList.remove('hidden');
+    }catch(err){ showToast('No se pudo procesar'); }
+  });
+
+  /* === Agregar foto IG con link al posteo === */
   document.getElementById('addIgPhotoBtn')?.addEventListener('click',()=>{
-    const url=document.getElementById('newIgPhotoUrl').value.trim(); if(!url) return;
+    const link=document.getElementById('newIgPhotoLink').value.trim();
+    const image=document.getElementById('newIgPhotoUrl').value.trim();
+    const caption=document.getElementById('newIgPhotoCaption').value.trim();
+    if(!image){ showToast('Falta la URL de la imagen'); return; }
     if(!appearance.instagramPhotos) appearance.instagramPhotos=[];
-    appearance.instagramPhotos.push(url);
+    appearance.instagramPhotos.push({ image, link: link || ('https://www.instagram.com/'+String(settings.instagram||'ga.lastore24').replace(/^@/,'')), caption });
     saveToStorage(STORAGE_KEYS.APPEARANCE,appearance);
+    document.getElementById('newIgPhotoLink').value='';
     document.getElementById('newIgPhotoUrl').value='';
+    document.getElementById('newIgPhotoCaption').value='';
+    document.getElementById('newIgPhotoFileName').classList.add('hidden');
+    uploadedIgImage='';
     renderIgPhotosAdmin(); renderInstagramGallery();
-    showToast('Foto de Instagram agregada');
+    showToast('Foto agregada a la galería');
   });
 
   document.querySelectorAll('.sales-filter-btn').forEach(b=>b.addEventListener('click',()=>{ salesFilter=b.dataset.salesFilter; renderSalesTab(); }));
